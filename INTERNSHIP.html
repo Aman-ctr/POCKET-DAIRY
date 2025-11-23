@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pocket Dairy</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100">
+  <div class="flex">
+    <!-- Sidebar -->
+    <aside class="w-64 bg-gray-800 text-white min-h-screen p-4">
+      <h1 class="text-2xl font-bold mb-6">Pocket Dairy</h1>
+      <nav class="space-y-4">
+        <a href="#dashboard" class="block hover:text-blue-400">Dashboard</a>
+        <a href="#customers" class="block hover:text-blue-400">Customers</a>
+        <a href="#milk-entries" class="block hover:text-blue-400">Milk Entries</a>
+        <a href="#payments" class="block hover:text-blue-400">Payments</a>
+        <a href="#analytics" class="block hover:text-blue-400">Analytics</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-6">
+      <header class="bg-white shadow p-4 mb-6">
+        <h2 class="text-xl font-semibold">Pocket Dairy Dashboard</h2>
+      </header>
+
+      <section id="dashboard">
+        <h3 class="text-2xl font-bold mb-4">Dashboard Overview</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-white p-4 rounded shadow">Total Milk Collected: <strong>320 L</strong></div>
+          <div class="bg-white p-4 rounded shadow">Total Customers: <strong>25</strong></div>
+          <div class="bg-white p-4 rounded shadow">Total Payments: <strong>₹25,000</strong></div>
+        </div>
+      </section>
+
+      <section id="customers" class="mt-10">
+        <h3 class="text-2xl font-bold mb-4">Add Customer</h3>
+        <form class="bg-white p-4 rounded shadow space-y-4">
+          <input type="text" class="w-full border p-2 rounded" placeholder="Name">
+          <input type="text" class="w-full border p-2 rounded" placeholder="Address">
+          <input type="text" class="w-full border p-2 rounded" placeholder="Contact Number">
+          <button type="button" class="bg-blue-500 text-white px-4 py-2 rounded">Add Customer</button>
+        </form>
+      </section>
+
+      <section id="milk-entries" class="mt-10">
+        <h3 class="text-2xl font-bold mb-4">Milk Entry</h3>
+        <form class="bg-white p-4 rounded shadow space-y-4">
+          <input type="text" class="w-full border p-2 rounded" placeholder="Customer Name">
+          <input type="number" class="w-full border p-2 rounded" placeholder="Morning Milk (L)">
+          <input type="number" class="w-full border p-2 rounded" placeholder="Evening Milk (L)">
+          <input type="number" class="w-full border p-2 rounded" placeholder="Rate (₹/L)">
+          <button type="button" class="bg-green-500 text-white px-4 py-2 rounded">Save Entry</button>
+        </form>
+      </section>
+
+      <section id="payments" class="mt-10">
+        <h3 class="text-2xl font-bold mb-4">Payments</h3>
+        <table class="w-full bg-white rounded shadow table-auto">
+          <thead>
+            <tr class="bg-gray-100">
+              <th class="text-left p-2">Customer</th>
+              <th class="text-left p-2">Date</th>
+              <th class="text-left p-2">Amount (₹)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="p-2">John Doe</td>
+              <td class="p-2">2025-04-22</td>
+              <td class="p-2">₹1000</td>
+            </tr>
+            <tr>
+              <td class="p-2">Jane Smith</td>
+              <td class="p-2">2025-04-21</td>
+              <td class="p-2">₹1500</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="analytics" class="mt-10">
+        <h3 class="text-2xl font-bold mb-4">Analytics</h3>
+        <canvas id="milkChart" class="bg-white p-4 rounded shadow"></canvas>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    const ctx = document.getElementById('milkChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['Apr 18', 'Apr 19', 'Apr 20', 'Apr 21', 'Apr 22'],
+        datasets: [{
+          label: 'Milk Production (L)',
+          data: [120, 135, 140, 138, 142],
+          borderColor: 'rgb(59,130,246)',
+          tension: 0.1
+        }]
+      }
+    });
+  </script>
+</body>
+</html>
